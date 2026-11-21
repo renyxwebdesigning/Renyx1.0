@@ -25,26 +25,9 @@ export function OgContent(): JSX.Element {
             "radial-gradient(circle at 12% 18%, rgba(249,115,22,0.28), transparent 55%)",
         }}
       />
-      <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-        <div
-          style={{
-            width: 72,
-            height: 72,
-            borderRadius: 18,
-            background: "#f97316",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 42,
-            fontWeight: 700,
-            color: "#0f0c0a",
-          }}
-        >
-          R
-        </div>
-        <div style={{ display: "flex", fontSize: 44, fontWeight: 700, color: "#f5f5f0" }}>
-          Renyx
-        </div>
+      <div style={{ display: "flex", alignItems: "baseline", fontSize: 64, fontWeight: 700, letterSpacing: -2.5, color: "#f5f5f0" }}>
+        renyx
+        <span style={{ color: "#f97316" }}>.</span>
       </div>
       <div
         style={{
