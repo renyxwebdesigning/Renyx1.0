@@ -98,12 +98,12 @@ export default function Home() {
           </ScrollReveal>
           <ol className="mt-16 grid gap-10 sm:mt-24 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {STEPS.map((s, i) => (
-              <ScrollReveal key={s.t} delay={i * 0.07}>
-                <li className="list-none border-t border-ink/25 pt-5">
+              <li key={s.t} className="list-none">
+                <ScrollReveal delay={i * 0.07} className="border-t border-ink/25 pt-5">
                   <h3 className="display display-md !text-[2rem]">{s.t}</h3>
                   <p className="mt-3 max-w-[24ch] text-lg leading-snug text-ink/70">{s.d}</p>
-                </li>
-              </ScrollReveal>
+                </ScrollReveal>
+              </li>
             ))}
           </ol>
         </div>

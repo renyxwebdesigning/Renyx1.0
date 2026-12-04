@@ -26,12 +26,15 @@ export default function HeroBackdrop() {
           WebkitMaskImage: "radial-gradient(ellipse 38% 70% at 58% 42%, #000 45%, transparent 100%)",
         }}
       >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/hero/gold-particles-poster.jpg" alt="" className="h-full w-full object-cover opacity-80" />
+      <picture>
+        <source type="image/avif" srcSet="/hero/gold-particles-poster-960.avif 960w, /hero/gold-particles-poster-1600.avif 1600w" sizes="100vw" />
+        <source type="image/webp" srcSet="/hero/gold-particles-poster-960.webp 960w, /hero/gold-particles-poster-1600.webp 1600w" sizes="100vw" />
+        <img src="/hero/gold-particles-poster.jpg" alt="" width={1920} height={1080} fetchPriority="high" className="h-full w-full object-cover opacity-80" />
+      </picture>
       {play && (
         <video
           src="/hero/gold-particles-loop.mp4"
-          poster="/hero/gold-particles-poster.jpg"
+          poster="/hero/gold-particles-poster-1600.webp"
           autoPlay
           muted
           loop

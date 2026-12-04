@@ -23,7 +23,7 @@ export default function WorkTile({
           src={c.preview}
           alt={`Startseite von ${c.clientName}`}
           fill
-          sizes={large ? "100vw" : "(min-width: 768px) 50vw, 100vw"}
+          sizes={large ? "(min-width: 1280px) 1200px, 100vw" : "(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw"}
           className={`object-cover ${large ? "object-top md:object-center" : "object-top"} transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]`}
         />
       </div>
