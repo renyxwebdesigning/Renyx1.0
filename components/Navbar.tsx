@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { NAV_LINKS } from "@/lib/constants";
 import Logo from "./Logo";
 
@@ -11,7 +10,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const reduce = useReducedMotion();
   const links = NAV_LINKS.filter((l) => l.href !== "/" && l.href !== "/kontakt");
 
   // Menü bei Seitenwechsel schliessen
@@ -101,40 +99,26 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.2 }}
-            className="fixed inset-0 flex flex-col bg-bg pt-[4.5rem] md:hidden"
-          >
-            <ul className="wrap flex flex-1 flex-col justify-center gap-1 pb-16">
-              {NAV_LINKS.map((link, i) => (
-                <motion.li
-                  key={link.href}
-                  initial={reduce ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 * i, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      {open && (
+        <div id="mobile-menu" className="menu-in fixed inset-0 flex flex-col bg-bg pt-[4.5rem] md:hidden">
+          <ul className="wrap flex flex-1 flex-col justify-center gap-1 pb-16">
+            {NAV_LINKS.map((link, i) => (
+              <li key={link.href} className="menu-item-in" style={{ animationDelay: `${0.05 * i}s` }}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={
+                    (link.href === "/" ? pathname === "/" : isActive(link.href)) ? "page" : undefined
+                  }
+                  className="display block py-2 text-[2.75rem]"
                 >
-                  <Link
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={
-                      (link.href === "/" ? pathname === "/" : isActive(link.href)) ? "page" : undefined
-                    }
-                    className="display block py-2 text-[2.75rem]"
-                  >
-                    {link.label}
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   );
 }

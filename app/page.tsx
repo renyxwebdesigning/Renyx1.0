@@ -36,23 +36,19 @@ export default function Home() {
       <section className="relative flex min-h-svh flex-col justify-end overflow-hidden">
         <HeroBackdrop />
         <div className="wrap relative pb-24 pt-32 sm:pb-20">
-          <ScrollReveal y={28}>
-            <p className="label !text-text">Webdesign für Kleinunternehmen in {SITE.city}</p>
-            <h1 className="display display-xl mt-6 max-w-[11ch]">Websites, die wirklich etwas bringen.</h1>
-          </ScrollReveal>
-          <ScrollReveal delay={0.15}>
-            <div className="mt-10 flex flex-col gap-8 sm:mt-14 md:flex-row md:items-end md:justify-between">
-              <p className="lead max-w-md !text-text">Design und Entwicklung aus einer Hand, persönlich bis zum Launch.</p>
-              <div className="flex flex-wrap gap-3">
-                <Link href="/kontakt" className="btn btn-primary">
-                  Projekt starten
-                </Link>
-                <Link href="/portfolio" className="btn btn-ghost">
-                  Konzepte ansehen
-                </Link>
-              </div>
+          <p className="label !text-text">Webdesign für Kleinunternehmen in {SITE.city}</p>
+          <h1 className="display display-xl mt-6 max-w-[11ch]">Websites, die wirklich etwas bringen.</h1>
+          <div className="mt-10 flex flex-col gap-8 sm:mt-14 md:flex-row md:items-end md:justify-between">
+            <p className="lead max-w-md !text-text">Design und Entwicklung aus einer Hand, persönlich bis zum Launch.</p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/kontakt" className="btn btn-primary">
+                Projekt starten
+              </Link>
+              <Link href="/portfolio" className="btn btn-ghost">
+                Konzepte ansehen
+              </Link>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 

@@ -241,3 +241,44 @@ select.input option {
     transform: translateX(0.75rem);
   }
 }
+
+/* Einblenden beim Scrollen (ScrollReveal): reine CSS-Scroll-Animation, kein JavaScript.
+   Beim Laden sichtbare Elemente stehen sofort fertig da; ohne Unterstützung oder mit
+   «reduzierter Bewegung» gibt es keinen Effekt und alles ist sichtbar. */
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 20px));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry var(--reveal-shift, 0px) entry calc(var(--reveal-shift, 0px) + 200px);
+    }
+  }
+
+  /* Mobile-Menü */
+  .menu-in {
+    animation: fade-in 0.2s ease-out both;
+  }
+  .menu-item-in {
+    animation: rise-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
