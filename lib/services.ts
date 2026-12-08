@@ -66,7 +66,7 @@ export const SERVICES: Service[] = [
     ],
     point: {
       title: "Danach gehört alles dir.",
-      text: "Konten und Zugänge laufen auf deinen Namen. Du bekommst eine kurze Anleitung und kannst Texte und Bilder selbst ändern. Einmal im Jahr machen wir ein Update für neue Geräte, schnelle Ladezeiten und SEO.",
+      text: "Konten und Zugänge laufen auf deinen Namen. Du bekommst eine kurze Anleitung und kannst Texte und Bilder selbst ändern. Einmal im Jahr machen wir ein Update für Geschwindigkeit und neue Geräte. Support gibt es für CHF 30 pro Stunde, per E-Mail oder Telefon.",
     },
     cta: "Welche Funktion brauchst du?",
   },

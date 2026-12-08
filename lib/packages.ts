@@ -14,7 +14,7 @@ export const INCLUDED = [
   "Optimiert für Handy, Tablet und Computer",
   "Eingebaut in deine Plattform bzw. dein Hosting",
   "Kurze Anleitung, damit du Texte und Bilder selbst ändern kannst",
-  "Einmal im Jahr: Update für neue Geräte, schnelle Ladezeiten und SEO",
+  "Einmal im Jahr: Update für Geschwindigkeit und neue Geräte (inkl. SEO-Check)",
 ];
 
 /** Was wir bewusst nicht machen */
@@ -23,8 +23,7 @@ export const NOT_INCLUDED = [
   "Texte und Fotos: lieferst du",
   "Logo und Corporate Design",
   "Online-Shop und Zahlungsfunktionen",
-  "Neue Wünsche nach der Übergabe (CHF 30 pro Stunde)",
   "Werbung und Social Media",
 ];
 
-export const AFTER_HANDOVER = "Einmal im Jahr machen wir ein Update, alles andere nach Absprache für CHF 30 pro Stunde.";
+export const AFTER_HANDOVER = "Support nach der Übergabe: CHF 30 pro Stunde, per E-Mail oder Telefon.";
