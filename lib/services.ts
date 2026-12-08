@@ -66,7 +66,7 @@ export const SERVICES: Service[] = [
     ],
     point: {
       title: "Danach gehört alles dir.",
-      text: "Konten und Zugänge laufen auf deinen Namen. Du bekommst eine kurze Anleitung und kannst Texte und Bilder selbst ändern. Wartung und Support nach der Übergabe bieten wir nicht an.",
+      text: "Konten und Zugänge laufen auf deinen Namen. Du bekommst eine kurze Anleitung und kannst Texte und Bilder selbst ändern. Einmal im Jahr machen wir ein Update für neue Geräte, schnelle Ladezeiten und SEO.",
     },
     cta: "Welche Funktion brauchst du?",
   },
