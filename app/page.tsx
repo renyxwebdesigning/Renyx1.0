@@ -24,8 +24,8 @@ export const metadata: Metadata = {
 const STEPS = [
   { t: "Gespräch", d: "Kurz kennenlernen, kein Briefing-Dokument." },
   { t: "Entwurf", d: "Innert Tagen ein klickbarer Entwurf." },
-  { t: "Umsetzung", d: "Laufende Zwischenstände, keine Überraschung." },
-  { t: "Launch", d: "Live, mit Anleitung oder laufender Betreuung." },
+  { t: "Umsetzung", d: "In HTML und CSS, eingebaut in deine Plattform." },
+  { t: "Übergabe", d: "Live, mit Anleitung. Danach gehört alles dir." },
 ];
 
 export default function Home() {

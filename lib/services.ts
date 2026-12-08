@@ -12,14 +12,6 @@ export interface Service {
   cta: string;
 }
 
-// Erster Eintrag ist der Vertrag (Hosting inklusive), zweiter die Einzelleistung.
-export const CARE_PRICES = [
-  { name: "Wartung & Hosting", price: "CHF 100/Mt." },
-  { name: "Einzelne Anpassung", price: "CHF 30/Std." },
-];
-
-export const CARE_INCLUDED = "Hosting, laufende Updates, SEO-Pflege und kleine Design-Anpassungen inklusive.";
-
 export const SERVICES: Service[] = [
   {
     slug: "webdesign",
@@ -60,23 +52,23 @@ export const SERVICES: Service[] = [
     cta: "Soll deine Website einfacher werden?",
   },
   {
-    slug: "wartung-hosting",
-    title: "Wartung & Hosting",
-    short: "Auf Wunsch auch nach dem Launch.",
+    slug: "zusatzfunktionen",
+    title: "Zusatzfunktionen",
+    short: "Terminplaner, Formular, Karte, Galerie.",
     metaDescription:
-      "Wartung und Hosting für deine Website: Hosting, Updates, SEO-Pflege und kleine Anpassungen von Renyx für CHF 100 pro Monat.",
-    lead: "Hosting hält deine Website online. Wartung hält sie aktuell. Beides kannst du uns überlassen oder selbst übernehmen.",
+      "Zusatzfunktionen für deine Website: Online-Terminplaner, Kontaktformular, Google Maps und Bildergalerie, von Renyx direkt eingebaut.",
+    lead: "Manche Betriebe brauchen mehr als eine schöne Seite. Diese Funktionen bauen wir direkt in deine Website ein.",
     includes: [
-      { title: "Hosting", desc: "Wir kümmern uns um den Betrieb deiner Website, im Monatspreis inklusive." },
-      { title: "Updates", desc: "Laufende Updates, damit alles aktuell bleibt." },
-      { title: "SEO-Pflege", desc: "Damit du bei Google sichtbar bleibst." },
-      { title: "Kleine Anpassungen", desc: "Kleine Design-Änderungen, ohne neues Projekt." },
+      { title: "Online-Terminplaner", desc: "Kundschaft bucht selbst, rund um die Uhr. Website mit Terminplaner: CHF 550." },
+      { title: "Kontaktformular", desc: "Anfragen landen direkt in deinem Postfach." },
+      { title: "Google Maps", desc: "Damit man dich sofort findet." },
+      { title: "Bildergalerie", desc: "Deine Arbeiten schön gezeigt." },
     ],
     point: {
-      title: "Oder ganz selbstständig.",
-      text: "Du bekommst alle Zugänge und eine einfache Anleitung. Wir helfen nur, wenn du uns brauchst.",
+      title: "Danach gehört alles dir.",
+      text: "Konten und Zugänge laufen auf deinen Namen. Du bekommst eine kurze Anleitung und kannst Texte und Bilder selbst ändern. Wartung und Support nach der Übergabe bieten wir nicht an.",
     },
-    cta: "Sollen wir uns darum kümmern?",
+    cta: "Welche Funktion brauchst du?",
   },
 ];
 

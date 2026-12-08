@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/CtaBand";
 import ScrollReveal from "@/components/ScrollReveal";
-import { CARE_INCLUDED, CARE_PRICES, SERVICES, getServiceBySlug } from "@/lib/services";
+import { SERVICES, getServiceBySlug } from "@/lib/services";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -71,24 +71,7 @@ export default async function ServicePage({
         </div>
       </section>
 
-      {s.slug === "wartung-hosting" && (
-        <section className="wrap section grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-          <ScrollReveal>
-            <h2 className="display display-md">Preise</h2>
-            <p className="lead mt-5 max-w-sm">{CARE_INCLUDED}</p>
-          </ScrollReveal>
-          <ul className="self-start border-b">
-            {CARE_PRICES.map((c) => (
-              <li key={c.name} className="flex items-baseline justify-between gap-6 border-t py-6">
-                <span className="text-xl font-medium tracking-[-0.01em]">{c.name}</span>
-                <span className="whitespace-nowrap text-xl text-text-muted">{c.price}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <section className={s.slug === "wartung-hosting" ? "border-t" : ""}>
+      <section>
         <Link href={`/leistungen/${next.slug}`} className="row-link wrap block py-14 sm:py-20">
           <span className="label block">Nächste Leistung</span>
           <span className="row-title display display-lg mt-4 block">
