@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LAUNCH_LABEL, START_PRICE_LABEL } from "@/lib/offer";
+import HeroFalte from "./HeroFalte";
 import HeroParallax from "./HeroParallax";
 
 /**
@@ -26,6 +27,7 @@ export default function Hero() {
             className="hero-art h-full w-full object-cover object-[30%_0%]"
           />
         </picture>
+        <HeroFalte />
         <span className="hero-sweep" />
       </HeroParallax>
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-bg to-transparent" />
