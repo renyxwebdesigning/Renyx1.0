@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LAUNCH_LINE, PRICE_LINE } from "@/lib/offer";
+import { LAUNCH_LABEL, START_PRICE_LABEL } from "@/lib/offer";
 import HeroParallax from "./HeroParallax";
 
 /**
@@ -34,25 +34,30 @@ export default function Hero() {
         <h1 id="hero-title" className="display hero-title max-w-[13ch] text-balance md:max-w-[24ch] md:[text-wrap:wrap]">
           Webdesign, das zu deinem Unternehmen passt.
         </h1>
-        <div className="glass hero-panel mt-7 max-w-[42rem] sm:mt-9">
-          <p className="text-[1.0625rem] leading-relaxed text-text sm:text-lg">
+        <div className="glass hero-panel mt-8 max-w-[38rem] sm:mt-10">
+          <p className="max-w-[44ch] text-[1.0625rem] leading-relaxed text-text/90 sm:text-[1.125rem]">
             Wir gestalten deine Website, setzen sie in einem bewährten CMS um und integrieren die Funktionen, die du brauchst.
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
             <Link href="/kontakt" className="btn btn-primary btn-lg">
               Projekt starten
             </Link>
-            <Link href="#konzepte" className="arrow-link justify-center sm:justify-start">
+            <Link href="#konzepte" className="arrow-link justify-center text-text/90 hover:text-text sm:justify-start">
               Konzepte ansehen <span aria-hidden>↓</span>
             </Link>
           </div>
-          <p className="label mt-6 flex flex-col gap-0.5 !text-[0.875rem] sm:flex-row sm:gap-0">
-            <span>{PRICE_LINE}</span>
-            <span className="hidden px-2 sm:inline" aria-hidden>
-              ·
-            </span>
-            <span>{LAUNCH_LINE}</span>
-          </p>
+          <dl className="hero-facts mt-7 grid grid-cols-2 pt-5">
+            <div>
+              <dt className="sr-only">Preis</dt>
+              <dd className="text-[1.0625rem] font-medium tracking-[-0.01em]">ab {START_PRICE_LABEL}</dd>
+              <dd className="mt-0.5 text-[0.8125rem] text-text-muted">pro Website</dd>
+            </div>
+            <div className="border-l pl-5 sm:pl-6">
+              <dt className="sr-only">Dauer</dt>
+              <dd className="text-[1.0625rem] font-medium tracking-[-0.01em]">{LAUNCH_LABEL}</dd>
+              <dd className="mt-0.5 text-[0.8125rem] text-text-muted">meist bis online</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
