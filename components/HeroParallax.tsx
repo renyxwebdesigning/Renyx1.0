@@ -57,7 +57,7 @@ export default function HeroParallax({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div aria-hidden className="absolute -inset-2">
+    <div aria-hidden className="hero-drift absolute -inset-2">
       <div ref={ref} className="h-full w-full will-change-transform">
         {children}
       </div>

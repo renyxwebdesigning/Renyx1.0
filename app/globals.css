@@ -286,7 +286,8 @@ select.input option {
 /* ---------- Startbild (Dezember 2026) ---------- */
 
 .hero-title {
-  font-size: clamp(2.65rem, 5.6vw, 5.25rem);
+  /* auch an der Höhe begrenzt, damit Titel und Fläche auf niedrigen Laptop-Bildschirmen ganz sichtbar bleiben */
+  font-size: clamp(2.5rem, min(5.6vw, 10.5svh), 5.25rem);
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
@@ -331,13 +332,6 @@ select.input option {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-}
-
-.hero-facts {
-  border-top: 1px solid rgba(244, 241, 236, 0.1);
-}
-.hero-facts .border-l {
-  border-color: rgba(244, 241, 236, 0.1);
 }
 
 .hero-sweep {
@@ -490,4 +484,40 @@ select.input option {
 .row-link:focus-visible .row-arrow {
   transform: translateX(0.4rem);
   color: var(--color-accent);
+}
+
+/* ---------- Ruhige Scroll-Bewegung (nur CSS, ohne JavaScript) ----------
+   1. Die Falte im Startbild zieht beim Scrollen langsam nach oben, wird leicht kleiner und dunkler.
+   2. Die Bilder der Konzepte öffnen sich beim Hineinscrollen von einem schmalen Rahmen auf volle Grösse.
+   Ohne Unterstützung oder mit «reduzierter Bewegung» bleibt alles ruhig stehen. */
+@keyframes hero-drift {
+  to {
+    transform: translate3d(0, -9%, 0) scale(0.97) rotate(-1.2deg);
+    opacity: 0.35;
+  }
+}
+@keyframes cover-open {
+  from {
+    clip-path: inset(7% 7% 7% 7% round 1.25rem);
+    transform: scale(1.08);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0.5rem);
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero-drift {
+      animation: hero-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+      transform-origin: 30% 20%;
+    }
+    .tile-cover {
+      animation: cover-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
 }

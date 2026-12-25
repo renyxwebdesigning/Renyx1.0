@@ -8,7 +8,7 @@ export default function ConceptTile({ c, heading = "h3", priority = false, large
   return (
     <Link href={`/portfolio/${c.slug}`} className="tile group block">
       <div className={`relative w-full ${large ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/3]"}`} >
-        <div className="absolute inset-0 overflow-hidden rounded-lg border border-border bg-bg-elevated">
+        <div className="tile-cover absolute inset-0 overflow-hidden rounded-lg border border-border bg-bg-elevated">
         <Image
           src={large ? c.views[0].src : c.cover.src}
           alt={large ? c.views[0].alt : c.cover.alt}
