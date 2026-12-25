@@ -5,7 +5,7 @@ import CtaBand from "@/components/CtaBand";
 import Hero from "@/components/Hero";
 import ProcessSteps from "@/components/ProcessSteps";
 import ScrollReveal from "@/components/ScrollReveal";
-import ServiceTrio from "@/components/ServiceTrio";
+import ServiceRows from "@/components/ServiceRows";
 import Team from "@/components/Team";
 import { CONCEPTS, leadsLarge as lead } from "@/lib/concepts";
 import { SITE } from "@/lib/constants";
@@ -52,10 +52,15 @@ export default function Home() {
 
       <section className="wrap pb-[clamp(5rem,10vw,9rem)]">
         <ScrollReveal>
-          <h2 className="display display-lg max-w-[14ch]">Was wir machen</h2>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+            <h2 className="display display-md">Leistungen</h2>
+            <Link href="/leistungen" className="arrow-link label hover:text-text">
+              Alle Details <span aria-hidden>→</span>
+            </Link>
+          </div>
         </ScrollReveal>
-        <div className="mt-12 sm:mt-16">
-          <ServiceTrio />
+        <div className="mt-8 sm:mt-10">
+          <ServiceRows />
         </div>
       </section>
 

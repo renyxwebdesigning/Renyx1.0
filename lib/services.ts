@@ -1,7 +1,9 @@
 export interface Service {
   slug: string;
   title: string;
-  /** Kurztext für Startseite und Übersicht */
+  /** Eine Zeile für die Liste auf der Startseite */
+  short: string;
+  /** Kurztext für die Leistungsseite */
   summary: string;
   metaDescription: string;
   /** Einstieg der Detailseite: das Ergebnis */
@@ -17,6 +19,7 @@ export const SERVICES: Service[] = [
   {
     slug: "webdesign-ui-ux",
     title: "Webdesign & UI/UX",
+    short: "Aufbau und Gestaltung, damit Besucher dich verstehen.",
     summary:
       "Wir planen den Aufbau deiner Website und gestalten die Seiten so, dass Besucher dein Angebot verstehen und schnell zum Ziel kommen.",
     metaDescription:
@@ -38,6 +41,7 @@ export const SERVICES: Service[] = [
   {
     slug: "funktionen-integrationen",
     title: "Funktionen & Integrationen",
+    short: "Terminbuchung, Anfrageformular und was dein Betrieb sonst braucht.",
     summary:
       "Wir binden die Funktionen ein, die dein Betrieb braucht, zum Beispiel eine Terminbuchung oder ein Anfrageformular.",
     metaDescription:
@@ -58,6 +62,7 @@ export const SERVICES: Service[] = [
   {
     slug: "cms-umsetzung",
     title: "CMS-Umsetzung & Übergabe",
+    short: "Umgesetzt im CMS, getestet und so übergeben, dass du selbst pflegen kannst.",
     summary:
       "Wir setzen das Design in einem bewährten CMS um, prüfen die Website auf verschiedenen Geräten und zeigen dir, wie du Inhalte pflegst.",
     metaDescription:
