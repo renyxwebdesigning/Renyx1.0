@@ -30,7 +30,7 @@ export default function Hero() {
       </HeroParallax>
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-bg to-transparent" />
 
-      <div className="wrap relative pb-10 pt-32 sm:pb-14">
+      <div className="wrap relative pb-28 pt-28 sm:pb-[8.5rem]">
         <h1 id="hero-title" className="display hero-title max-w-[13ch] text-balance md:max-w-[24ch] md:[text-wrap:wrap]">
           Webdesign, das zu deinem Unternehmen passt.
         </h1>

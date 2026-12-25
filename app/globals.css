@@ -605,3 +605,34 @@ select.input option {
     }
   }
 }
+
+/* Leistungen: die drei Karten bleiben beim Scrollen kleben und stapeln sich leicht versetzt */
+.service-stack {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .service-card {
+    position: sticky;
+    top: calc(6rem + var(--i) * 1.25rem);
+  }
+  .service-card > div {
+    box-shadow: 0 -24px 50px -30px rgba(0, 0, 0, 0.9);
+  }
+  .service-stack {
+    gap: 2.5rem;
+  }
+}
+@keyframes card-recede {
+  to { transform: scale(0.94); opacity: 0.5; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  @supports (animation-timeline: view()) {
+    .service-card:not(:last-child) > div {
+      animation: card-recede linear both;
+      animation-timeline: view();
+      animation-range: exit-crossing 0% exit-crossing 100%;
+      transform-origin: top center;
+    }
+  }
+}
