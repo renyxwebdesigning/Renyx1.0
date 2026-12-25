@@ -1,6 +1,6 @@
 # Renyx — Website
 
-Next.js-Website für Renyx (Webdesign & UI/UX für Kleinunternehmen in Zürich).
+Next.js-Website für Renyx (Webdesign & UI/UX, Funktionen und Umsetzung im CMS für Kleinunternehmen in Zürich).
 
 ## Entwicklung
 
@@ -14,13 +14,18 @@ Seite läuft dann auf [http://localhost:3000](http://localhost:3000).
 ## Struktur
 
 - `app/` — Seiten (Home, Leistungen, Portfolio, Über uns, Kontakt)
-- `components/` — UI-Bausteine (Navbar, Footer, Case-Cards, Kontaktformular, Style-Finder ...)
-- `lib/cases.ts` — die 6 Portfolio-Beispiele (Konzeptbeispiele mit erfundenen Firmennamen und Logos, keine Kundenprojekte); die Seiten selbst liegen statisch in `public/beispiele/`, Bildquellen in `scripts/bilder/quellen.csv`
-- `lib/constants.ts` — Kontaktdaten, Navigation
+- `components/` — UI-Bausteine (Navbar, Footer, Hero, Konzept-Kacheln, Leistungen, Ablauf, Kontaktformular ...)
+- `lib/offer.ts` — Angebot an einer Stelle: Startpreis, Zeitrahmen, Ablauf, Abgrenzung
+- `lib/services.ts` — die drei Leistungen
+- `lib/concepts.ts` — Studio-Konzepte (eigene Vorlagen, keine Kundenprojekte), Bilder in `public/konzepte/`. Neues Konzept: `docs/KONZEPT-HINZUFUEGEN.md`
+- `lib/budget.ts` — Budgetfrage im Formular (Tests: `npm test`)
+- `lib/constants.ts` — Kontaktdaten, Team, Navigation
+- `scripts/hero/` — Quelle des Startbilds
 
 ## Inhalte anpassen
 
-- **Case-Studies ersetzen**: Sobald es echte Kundenprojekte gibt, in `lib/cases.ts` die Einträge in `CASES` durch echte Projekte ersetzen (gleiche Struktur beibehalten).
+- **Konzepte**: siehe `docs/KONZEPT-HINZUFUEGEN.md`. Echte Kundenprojekte bräuchten ein eigenes Feld, damit sie nicht mit den Konzepten verwechselt werden.
+- **Preis und Zeitrahmen**: nur in `lib/offer.ts` ändern.
 - **Kontaktdaten ändern**: in `lib/constants.ts` (`CONTACT`, `TEAM`).
 - **Logo**: aktuell ein reiner Text-Wordmark ("Renyx.") in `components/Navbar.tsx` und `components/Footer.tsx` — bei einem echten Logo dort durch `<Image>` ersetzen.
 

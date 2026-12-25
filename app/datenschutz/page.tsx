@@ -1,98 +1,128 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import ScrollReveal from "@/components/ScrollReveal";
-import { CONTACT, SITE } from "@/lib/constants";
+import { CONTACT, LEGAL, SITE } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Datenschutz",
-  description: "Datenschutzerklärung gemäss revDSG.",
+  title: "Datenschutzerklärung",
+  description: "Welche Daten Renyx beim Besuch der Website und bei einer Projektanfrage bearbeitet, wozu und welche Rechte du hast.",
   alternates: { canonical: "/datenschutz" },
 };
+
+const SECTIONS: { id: string; h: string; body: React.ReactNode }[] = [
+  {
+    id: "verantwortlich",
+    h: "Verantwortlich",
+    body: (
+      <>
+        {LEGAL.owners.join(" & ")} ({SITE.name}), {LEGAL.address?.replace("\n", ", ")}. Fragen zum Datenschutz beantworten wir unter{" "}
+        <a href={CONTACT.mailto} className="underline-link">
+          {CONTACT.email}
+        </a>{" "}
+        oder {CONTACT.phoneDisplay}.
+      </>
+    ),
+  },
+  {
+    id: "anfrage",
+    h: "Projektanfrage",
+    body: (
+      <>
+        Wenn du eine Projektanfrage sendest, verwenden wir deine Kontaktdaten (Name, E-Mail, optional Firma und Telefon), deine Projektbeschreibung,
+        deine Angabe zum Budget oder «Noch offen» und ein allfällig gewähltes Konzept als Vorlage, um dein Vorhaben einzuschätzen und deine Anfrage zu
+        beantworten. Die Angaben werden über unseren Hoster Vercel an den E-Mail-Dienst Resend übergeben, der sie als E-Mail an unser Postfach{" "}
+        {CONTACT.email} zustellt. Resend und Vercel sind Anbieter mit Sitz in den USA. Die E-Mail bewahren wir auf, solange wir sie für deine Anfrage
+        und ein allfälliges Projekt brauchen, und löschen sie danach, sofern keine gesetzliche Aufbewahrungspflicht besteht. Eine Anfrage meldet dich
+        nicht für Werbung oder einen Newsletter an.
+      </>
+    ),
+  },
+  {
+    id: "hosting",
+    h: "Hosting und Server-Logs",
+    body: (
+      <>
+        Diese Website läuft bei Vercel Inc. Beim Aufruf verarbeitet Vercel technisch notwendige Zugriffsdaten wie IP-Adresse, Zeitpunkt, Browser und
+        aufgerufene Seite, um die Website auszuliefern und vor Missbrauch zu schützen. Dabei können Daten in die USA übermittelt werden.
+      </>
+    ),
+  },
+  {
+    id: "statistik",
+    h: "Besucherstatistik",
+    body: (
+      <>
+        Wir nutzen Vercel Web Analytics, um zu sehen, welche Seiten wie oft aufgerufen werden. Dabei werden keine Cookies gesetzt und keine Profile
+        über einzelne Personen erstellt. Erfasst werden zum Beispiel aufgerufene Seite, Herkunftsseite, Land, Gerätetyp und Browser. Deine
+        Formulareingaben und dein Budget gehen nicht an die Statistik.
+      </>
+    ),
+  },
+  {
+    id: "cookies",
+    h: "Cookies und Schriften",
+    body: (
+      <>
+        Diese Website setzt keine Cookies. Die Schrift liefern wir von unserem eigenen Server aus, es gibt keine Verbindung zu Google Fonts. Die
+        Bilder der Konzepte liegen ebenfalls auf unserem Server.
+      </>
+    ),
+  },
+  {
+    id: "links",
+    h: "Externe Links",
+    body: (
+      <>
+        Der Link zu WhatsApp führt zu einem Angebot von Meta. Erst wenn du ihn anklickst, gelten dort die Datenschutzbestimmungen dieses Anbieters.
+        Bevor du klickst, werden keine Daten an WhatsApp übertragen.
+      </>
+    ),
+  },
+  {
+    id: "rechte",
+    h: "Deine Rechte",
+    body: (
+      <>
+        Nach dem Schweizer Datenschutzgesetz (DSG) kannst du Auskunft verlangen, ob und welche Daten wir über dich bearbeiten, und unrichtige Daten
+        berichtigen oder löschen lassen. Du kannst der Bearbeitung widersprechen und die Herausgabe deiner Daten verlangen. Schreib uns dazu an{" "}
+        <a href={CONTACT.mailto} className="underline-link">
+          {CONTACT.email}
+        </a>
+        . Du kannst dich ausserdem beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) beschweren.
+      </>
+    ),
+  },
+  {
+    id: "aenderungen",
+    h: "Änderungen",
+    body: <>Wir passen diese Erklärung an, wenn sich an der Bearbeitung auf dieser Website etwas ändert. Stand: Dezember 2026.</>,
+  },
+];
 
 export default function Datenschutz() {
   return (
     <div className="mx-auto max-w-2xl px-6 pb-24 pt-36 [overflow-wrap:anywhere] sm:pt-44">
       <ScrollReveal>
-        <p className="label">
-          Datenschutz
+        <h1 className="display display-md">Datenschutzerklärung</h1>
+        <p className="mt-5 text-[1.0625rem] leading-relaxed text-text-muted">
+          Kurz gesagt: Wir bearbeiten Daten, um die Website auszuliefern, die Seitenaufrufe ohne Cookies zu zählen und deine Projektanfrage zu
+          beantworten.
         </p>
-        <h1 className="mt-3 display display-md">Datenschutzerklärung</h1>
-        <p className="mt-4 text-sm text-text-muted">
-          Diese Erklärung informiert darüber, welche Daten wir beim Besuch von {SITE.domain}{" "}
-          verarbeiten und wozu.
-        </p>
+        <nav aria-label="Inhalt" className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-[0.9375rem]">
+          {SECTIONS.map((s) => (
+            <Link key={s.id} href={`#${s.id}`} className="underline-link py-1">
+              {s.h}
+            </Link>
+          ))}
+        </nav>
 
-        <div className="mt-10 flex flex-col gap-8 text-sm text-text-muted">
-          <section>
-            <h2 className="text-base font-medium text-text">
-              Verantwortliche Stelle
-            </h2>
-            <p className="mt-2">
-              Noah &amp; Elia Kramer ({SITE.name}), erreichbar unter {CONTACT.email} oder{" "}
-              {CONTACT.phoneDisplay}.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-medium text-text">Kontaktformular</h2>
-            <p className="mt-2">
-              Wenn ihr das Formular auf unserer Kontaktseite nutzt, werden die eingegebenen Daten
-              (Name, ggf. Firma, E-Mail, Telefon, Nachricht, bevorzugter Stil) beim Absenden
-              direkt als vorausgefüllte E-Mail in eurem eigenen E-Mail-Programm geöffnet. Diese
-              Daten laufen dabei zu keinem Zeitpunkt über einen Server von uns und werden von uns
-              nicht gespeichert — ihr entscheidet selbst, ob und wann ihr die E-Mail tatsächlich
-              abschickt.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-medium text-text">
-              Hosting &amp; Server-Logs
-            </h2>
-            <p className="mt-2">
-              Diese Website wird bei Vercel Inc. gehostet. Beim Aufruf der Seite verarbeitet Vercel
-              technisch notwendige Zugriffsdaten (u.a. IP-Adresse, Zeitpunkt, aufgerufene Seite)
-              zur Auslieferung und Absicherung der Website. Dabei kann eine Datenübermittlung in
-              die USA stattfinden; Vercel setzt hierfür die anerkannten
-              Standardvertragsklauseln ein. Es findet keine Zusammenführung mit anderen Daten von
-              euch statt.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-medium text-text">
-              Cookies &amp; Tracking
-            </h2>
-            <p className="mt-2">
-              Diese Website setzt keine Cookies und keine Analyse- oder Trackingtools ein.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-medium text-text">Externe Links</h2>
-            <p className="mt-2">
-              Links zu WhatsApp und Trustpilot führen auf Angebote Dritter. Sobald ihr einem
-              solchen Link folgt, gilt die Datenschutzerklärung des jeweiligen Anbieters — wir
-              haben auf die dortige Datenverarbeitung keinen Einfluss.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-medium text-text">Eure Rechte</h2>
-            <p className="mt-2">
-              Nach dem Schweizer Datenschutzgesetz (revDSG) habt ihr das Recht auf Auskunft,
-              Berichtigung und Löschung eurer Daten. Meldet euch dazu jederzeit unter{" "}
-              {CONTACT.email}.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-base font-medium text-text">Änderungen</h2>
-            <p className="mt-2">
-              Wir passen diese Erklärung an, sobald sich an der Datenverarbeitung auf dieser
-              Website etwas ändert — z.B. falls künftig ein echtes Kontaktformular mit Backend
-              oder Analyse-Tools hinzukommen.
-            </p>
-          </section>
+        <div className="mt-12 flex flex-col gap-9 text-[1.0625rem] leading-relaxed text-text-muted">
+          {SECTIONS.map((s) => (
+            <section key={s.id} id={s.id} className="scroll-mt-24">
+              <h2 className="text-lg font-medium text-text">{s.h}</h2>
+              <p className="mt-2">{s.body}</p>
+            </section>
+          ))}
         </div>
       </ScrollReveal>
     </div>

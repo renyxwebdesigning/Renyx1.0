@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { CASES } from "@/lib/cases";
+import { CONCEPTS } from "@/lib/concepts";
 import { SITE } from "@/lib/constants";
 import { SERVICES } from "@/lib/services";
 
@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/datenschutz`, changeFrequency: "yearly", priority: 0.2 },
   ];
 
-  const caseRoutes: MetadataRoute.Sitemap = CASES.map((c) => ({
+  const caseRoutes: MetadataRoute.Sitemap = CONCEPTS.map((c) => ({
     url: `${base}/portfolio/${c.slug}`,
     changeFrequency: "monthly",
     priority: 0.6,

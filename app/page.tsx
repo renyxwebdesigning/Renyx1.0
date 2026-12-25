@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ConceptTile from "@/components/ConceptTile";
 import CtaBand from "@/components/CtaBand";
-import HeroBackdrop from "@/components/HeroBackdrop";
+import Hero from "@/components/Hero";
+import ProcessSteps from "@/components/ProcessSteps";
 import ScrollReveal from "@/components/ScrollReveal";
-import ServiceRows from "@/components/ServiceRows";
+import ServiceTrio from "@/components/ServiceTrio";
 import Team from "@/components/Team";
-import WorkTile from "@/components/WorkTile";
-import { CASES } from "@/lib/cases";
+import { CONCEPTS, leadsLarge as lead } from "@/lib/concepts";
 import { SITE } from "@/lib/constants";
+import { LAUNCH_CAVEAT, LAUNCH_LABEL, PRICE_TEXT, START_PRICE_LABEL } from "@/lib/offer";
 
 const HOME_TITLE = `Webdesign Zürich für Kleinunternehmen — ${SITE.name}`;
-const HOME_DESCRIPTION =
-  "Webdesign Zürich: Renyx gestaltet Webseiten und UI/UX-Design für kleine Unternehmen — von der ersten Analyse bis zum Launch, persönlich und ohne Agentur-Aufpreis.";
+const HOME_DESCRIPTION = `Webdesign, UI/UX und Umsetzung im CMS für dein Unternehmen. Entdecke unsere Konzepte und starte deine Projektanfrage. Websites ab ${START_PRICE_LABEL}.`;
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -21,87 +22,76 @@ export const metadata: Metadata = {
   twitter: { title: HOME_TITLE, description: HOME_DESCRIPTION },
 };
 
-const STEPS = [
-  { t: "Gespräch", d: "Kurz kennenlernen, kein Briefing-Dokument." },
-  { t: "Entwurf", d: "Innert Tagen ein klickbarer Entwurf." },
-  { t: "Umsetzung", d: "In HTML und CSS, eingebaut in deine Plattform." },
-  { t: "Übergabe", d: "Live, mit Anleitung. Danach gehört alles dir." },
-];
-
 export default function Home() {
-  const [first, ...rest] = CASES.slice(0, 3);
-
   return (
     <>
-      <section className="relative flex min-h-svh flex-col justify-end overflow-hidden">
-        <HeroBackdrop />
-        <div className="wrap relative pb-24 pt-32 sm:pb-20">
-          <p className="label !text-text">Webdesign für Kleinunternehmen in {SITE.city}</p>
-          <h1 className="display display-xl mt-6 max-w-[11ch]">Websites, die wirklich etwas bringen.</h1>
-          <div className="mt-10 flex flex-col gap-8 sm:mt-14 md:flex-row md:items-end md:justify-between">
-            <p className="lead max-w-md !text-text">Design und Entwicklung aus einer Hand, persönlich bis zum Launch.</p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/kontakt" className="btn btn-primary">
-                Projekt starten
-              </Link>
-              <Link href="/portfolio" className="btn btn-ghost">
-                Konzepte ansehen
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
-      <section className="wrap section">
+      <section id="konzepte" className="wrap scroll-mt-20 pb-[clamp(5rem,10vw,9rem)] pt-[clamp(3.5rem,7vw,6rem)]">
         <ScrollReveal>
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
             <div>
               <h2 className="display display-lg">Konzepte</h2>
-              <p className="label mt-4">Beispiele aus eigener Hand, keine Kundenprojekte.</p>
+              <p className="lead mt-5 max-w-xl">
+                Eigene Entwürfe, die zeigen, wie wir Websites für unterschiedliche Branchen gestalten. Keine Kundenprojekte.
+              </p>
             </div>
             <Link href="/portfolio" className="arrow-link">
-              Alle sechs ansehen <span aria-hidden>→</span>
+              Portfolio ansehen <span aria-hidden>→</span>
             </Link>
           </div>
         </ScrollReveal>
-        <div className="mt-12 flex flex-col gap-10 sm:mt-16 sm:gap-14">
-          <ScrollReveal>
-            <WorkTile c={first} large heading="h3" />
-          </ScrollReveal>
-          <div className="grid gap-10 md:grid-cols-2 md:gap-6">
-            {rest.map((c, i) => (
-              <ScrollReveal key={c.slug} delay={i * 0.08}>
-                <WorkTile c={c} heading="h3" />
-              </ScrollReveal>
-            ))}
-          </div>
+        <div className="mt-12 grid gap-x-6 gap-y-14 sm:mt-16 md:grid-cols-2">
+          {CONCEPTS.map((c, i) => (
+            <ScrollReveal key={c.slug} delay={(i % 2) * 0.06} className={lead(i) ? "md:col-span-2" : ""}>
+              <ConceptTile c={c} large={lead(i)} />
+            </ScrollReveal>
+          ))}
         </div>
       </section>
 
-      <section className="wrap pb-[clamp(5rem,11vw,11rem)]">
+      <section className="wrap pb-[clamp(5rem,10vw,9rem)]">
         <ScrollReveal>
-          <h2 className="label">Leistungen</h2>
+          <h2 className="display display-lg max-w-[14ch]">Was wir machen</h2>
         </ScrollReveal>
-        <div className="mt-6">
-          <ServiceRows />
+        <div className="mt-12 sm:mt-16">
+          <ServiceTrio />
         </div>
+      </section>
+
+      <section className="wrap pb-[clamp(5rem,10vw,9rem)]">
+        <ScrollReveal>
+          <div className="grid gap-10 rounded-xl bg-bg-elevated-2 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-14">
+            <div>
+              <p className="display text-[clamp(2.6rem,5.4vw,5.5rem)] leading-[0.95]">
+                ab <span className="whitespace-nowrap">{START_PRICE_LABEL}</span>
+              </p>
+              <p className="mt-6 max-w-[44ch] text-lg leading-snug text-text-muted">{PRICE_TEXT[0]}</p>
+              <Link href="/leistungen#preis" className="arrow-link mt-4">
+                Was den Preis beeinflusst <span aria-hidden>→</span>
+              </Link>
+            </div>
+            <div className="lg:border-l lg:pl-16">
+              <p className="display text-[clamp(2.6rem,5.4vw,5.5rem)] leading-[0.95]">{LAUNCH_LABEL}</p>
+              <p className="mt-6 max-w-[40ch] text-lg leading-snug text-text-muted">
+                In der Regel ist deine Website so schnell online. {LAUNCH_CAVEAT}
+              </p>
+            </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       <section className="bg-bone text-ink">
         <div className="wrap section">
           <ScrollReveal>
-            <h2 className="display display-lg max-w-[12ch]">In 1–2 Wochen online.</h2>
+            <h2 className="display display-lg max-w-[13ch]">So läuft es ab.</h2>
           </ScrollReveal>
-          <ol className="mt-16 grid gap-10 sm:mt-24 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {STEPS.map((s, i) => (
-              <li key={s.t} className="list-none">
-                <ScrollReveal delay={i * 0.07} className="border-t border-ink/25 pt-5">
-                  <h3 className="display display-md !text-[2rem]">{s.t}</h3>
-                  <p className="mt-3 max-w-[24ch] text-lg leading-snug text-ink/70">{s.d}</p>
-                </ScrollReveal>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-14 sm:mt-20">
+            <ProcessSteps />
+          </div>
+          <Link href="/kontakt" className="btn btn-ink mt-14 sm:mt-16">
+            Projekt starten
+          </Link>
         </div>
       </section>
 

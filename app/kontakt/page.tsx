@@ -15,8 +15,7 @@ export default function Kontakt() {
   return (
     <div className="wrap grid gap-14 pb-24 pt-36 sm:pb-32 sm:pt-48 lg:grid-cols-2 lg:gap-16">
       <ScrollReveal>
-        <p className="label">Kontakt</p>
-        <h1 className="display mt-6 max-w-[11ch] text-balance text-[clamp(2.7rem,5.2vw,6rem)]">Erzähl uns von deinem Projekt.</h1>
+        <h1 className="display max-w-[11ch] text-balance text-[clamp(2.7rem,5.2vw,6rem)]">Erzähl uns von deinem Projekt.</h1>
         <p className="lead mt-8 max-w-sm">Antwort meist innerhalb eines Werktags.</p>
         <ul className="mt-10 flex flex-col gap-1 text-lg">
           <li>

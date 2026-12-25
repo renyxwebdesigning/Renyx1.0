@@ -102,7 +102,7 @@ export default function Navbar() {
       {open && (
         <div id="mobile-menu" className="menu-in fixed inset-0 flex flex-col bg-bg pt-[4.5rem] md:hidden">
           <ul className="wrap flex flex-1 flex-col justify-center gap-1 pb-16">
-            {NAV_LINKS.map((link, i) => (
+            {NAV_LINKS.filter((l) => l.href !== "/kontakt").map((link, i) => (
               <li key={link.href} className="menu-item-in" style={{ animationDelay: `${0.05 * i}s` }}>
                 <Link
                   href={link.href}
@@ -117,6 +117,11 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
+          <div className="wrap pb-10">
+            <Link href="/kontakt" onClick={() => setOpen(false)} className="btn btn-primary btn-lg w-full">
+              Projekt starten
+            </Link>
+          </div>
         </div>
       )}
     </header>

@@ -1,74 +1,79 @@
 export interface Service {
   slug: string;
   title: string;
-  /** Kurzzeile für die Listen auf der Startseite und der Leistungsseite */
-  short: string;
+  /** Kurztext für Startseite und Übersicht */
+  summary: string;
   metaDescription: string;
-  /** Erklärt in ein bis zwei Sätzen, was die Leistung ist */
+  /** Einstieg der Detailseite: das Ergebnis */
   lead: string;
-  includes: { title: string; desc: string }[];
-  /** Heller Abschnitt: warum das wichtig ist */
-  point: { title: string; text: string };
+  /** Konkrete Fragen, die diese Leistung beantwortet */
+  covers: { t: string; d: string }[];
+  example: { title: string; text: string };
   cta: string;
 }
 
+/** Genau drei Leistungen. Analyse gehört zum Gespräch und ist kein eigenes Produkt. */
 export const SERVICES: Service[] = [
   {
-    slug: "webdesign",
-    title: "Webdesign",
-    short: "Individuell gestaltet, kein Baukasten.",
+    slug: "webdesign-ui-ux",
+    title: "Webdesign & UI/UX",
+    summary:
+      "Wir planen den Aufbau deiner Website und gestalten die Seiten so, dass Besucher dein Angebot verstehen und schnell zum Ziel kommen.",
     metaDescription:
-      "Webdesign Zürich für Kleinunternehmen: individuell gestaltete Websites statt Baukasten-Templates, von Renyx aus einer Hand.",
-    lead: "Webdesign bestimmt, wie deine Website aussieht und welchen Eindruck sie hinterlässt. Wir gestalten sie passend zu deinem Unternehmen, nicht aus einem Baukasten.",
-    includes: [
-      { title: "Eigenes Design", desc: "Farben, Schrift und Bilder, die zu deinem Unternehmen passen." },
-      { title: "Mehrere Entwürfe", desc: "Du siehst Varianten und entscheidest, welche Richtung passt." },
-      { title: "Für jeden Bildschirm", desc: "Sieht auf Handy, Tablet und Computer gut aus." },
-      { title: "Fertige Website", desc: "Wir gestalten und programmieren alles aus einer Hand." },
+      "Webdesign und UI/UX für Kleinunternehmen: Aufbau, Navigation und Gestaltung deiner Website, damit Besucher dein Angebot verstehen und dich kontaktieren.",
+    lead: "Wir klären zuerst, wer deine Website besucht und was diese Menschen wissen wollen. Daraus entstehen Aufbau, Navigation und Gestaltung, auf dem Computer wie auf dem Handy.",
+    covers: [
+      { t: "Inhalte ordnen", d: "Welche Fragen haben Besucher, und in welcher Reihenfolge brauchen sie die Antworten?" },
+      { t: "Navigation", d: "Wenige, klare Menüpunkte, damit man mit zwei Klicks am Ziel ist." },
+      { t: "Gestaltung", d: "Farben, Schrift und Bilder, die zu deinem Unternehmen passen, kein Baukasten." },
+      { t: "Bedienung", d: "Knöpfe, Formulare und Zustände wie «gesendet» oder «Fehler» sind durchdacht." },
+      { t: "Handy", d: "Jede Ansicht ist für kleine Bildschirme eigens geprüft, nicht nur verkleinert." },
     ],
-    point: {
-      title: "Der erste Eindruck zählt.",
-      text: "Noch bevor jemand einen Satz liest, entscheidet das Aussehen darüber, ob dein Unternehmen vertrauenswürdig wirkt.",
+    example: {
+      title: "Zum Beispiel eine Leistungsseite.",
+      text: "Besucher sehen deine Angebote nebeneinander, verstehen die Unterschiede und landen danach beim richtigen Kontakt, statt dich anzurufen, nur um zu fragen, was du überhaupt anbietest.",
     },
     cta: "Bereit für ein neues Design?",
   },
   {
-    slug: "ui-ux",
-    title: "UI/UX",
-    short: "Kurze Wege bis zur Anfrage.",
+    slug: "funktionen-integrationen",
+    title: "Funktionen & Integrationen",
+    summary:
+      "Wir binden die Funktionen ein, die dein Betrieb braucht, zum Beispiel eine Terminbuchung oder ein Anfrageformular.",
     metaDescription:
-      "UI/UX Design für kleine Unternehmen: klare Struktur, einfache Navigation und kurze Wege bis zur Anfrage, Buchung oder zum Kauf.",
-    lead: "UI ist alles, was man sieht und anklickt: Knöpfe, Menüs, Formulare. UX ist, wie einfach sich die Website dabei anfühlt. Zusammen sorgen sie dafür, dass Besucher schnell finden, was sie suchen.",
-    includes: [
-      { title: "Klare Struktur", desc: "Inhalte in der Reihenfolge, in der deine Kundschaft sie braucht." },
-      { title: "Einfache Navigation", desc: "Mit wenigen Klicks auf der richtigen Seite." },
-      { title: "Kurze Wege", desc: "Terminbuchung, Kontaktformular oder Kauf ohne Umwege." },
-      { title: "Leicht zu bedienen", desc: "Gut lesbar und bequem, auch auf dem Handy." },
+      "Funktionen für deine Website: Terminbuchung, Anfrageformular, Karte oder Galerie, eingebunden mit bewährten Diensten und passend zu deinem Betrieb.",
+    lead: "Zuerst klären wir die eigentliche Aufgabe. Eine Kundin möchte vielleicht einen Termin anfragen, während du die Anfrage in deinem bestehenden Kalender brauchst. Danach wählen wir die passende Lösung.",
+    covers: [
+      { t: "Anfrage oder Buchung", d: "Ein Formular sendet eine Anfrage, eine Buchung reserviert verbindlich. Wir klären, was du brauchst." },
+      { t: "Bewährte Dienste", d: "Wir binden etablierte Werkzeuge ein, zum Beispiel einen Buchungsdienst oder eine Karte, statt eigene Software zu bauen." },
+      { t: "Konten auf deinen Namen", d: "Zugänge und allfällige Abos laufen über dich, damit alles dir gehört." },
+      { t: "Getestet", d: "Wir prüfen, dass eine Anfrage wirklich dort ankommt, wo sie hingehört." },
     ],
-    point: {
-      title: "Wer suchen muss, geht.",
-      text: "Eine schöne Website bringt wenig, wenn niemand den Kontakt-Knopf findet. Gute UI/UX macht aus Besuchern Anfragen.",
-    },
-    cta: "Soll deine Website einfacher werden?",
-  },
-  {
-    slug: "zusatzfunktionen",
-    title: "Zusatzfunktionen",
-    short: "Terminplaner, Formular, Karte, Galerie.",
-    metaDescription:
-      "Zusatzfunktionen für deine Website: Online-Terminplaner, Kontaktformular, Google Maps und Bildergalerie, von Renyx direkt eingebaut.",
-    lead: "Manche Betriebe brauchen mehr als eine schöne Seite. Diese Funktionen bauen wir direkt in deine Website ein.",
-    includes: [
-      { title: "Online-Terminplaner", desc: "Kundschaft bucht selbst, rund um die Uhr. Website mit Terminplaner: CHF 550." },
-      { title: "Kontaktformular", desc: "Anfragen landen direkt in deinem Postfach." },
-      { title: "Google Maps", desc: "Damit man dich sofort findet." },
-      { title: "Bildergalerie", desc: "Deine Arbeiten schön gezeigt." },
-    ],
-    point: {
-      title: "Danach gehört alles dir.",
-      text: "Konten und Zugänge laufen auf deinen Namen. Du bekommst eine kurze Anleitung und kannst Texte und Bilder selbst ändern. Einmal im Jahr machen wir ein Update für Geschwindigkeit und neue Geräte. Support gibt es für CHF 30 pro Stunde, per E-Mail oder Telefon.",
+    example: {
+      title: "Nicht jede Website braucht jede Funktion.",
+      text: "Ein Coiffeursalon braucht vielleicht eine Terminbuchung, ein Treuhandbüro eher ein klares Anfrageformular. Welche Funktionen in dein Projekt gehören, legen wir im Gespräch fest.",
     },
     cta: "Welche Funktion brauchst du?",
+  },
+  {
+    slug: "cms-umsetzung",
+    title: "CMS-Umsetzung & Übergabe",
+    summary:
+      "Wir setzen das Design in einem bewährten CMS um, prüfen die Website auf verschiedenen Geräten und zeigen dir, wie du Inhalte pflegst.",
+    metaDescription:
+      "Umsetzung deiner Website in einem bewährten CMS: getestet auf allen Geräten, mit Übergabe und Einführung, damit du Texte und Bilder selbst ändern kannst.",
+    lead: "Ein CMS ist ein System, mit dem du die Inhalte deiner Website verwaltest. Wir nutzen dein bestehendes System, wenn es passt, oder ein bewährtes CMS, das wir gemeinsam auswählen.",
+    covers: [
+      { t: "Saubere Umsetzung", d: "Das freigegebene Design wird mit wiederverwendbaren Bausteinen im CMS aufgebaut." },
+      { t: "Bearbeitbare Felder", d: "Wir legen fest, welche Texte, Bilder und Angaben du später selbst änderst." },
+      { t: "Geprüft", d: "Auf Handy, Tablet und Computer, inklusive Formularen und Ladezeit." },
+      { t: "Übergabe", d: "Du bekommst die Zugänge und eine Einführung, wie du Inhalte pflegst." },
+    ],
+    example: {
+      title: "Du kannst Texte und Bilder nach der Übergabe selbst ändern.",
+      text: "Öffnungszeiten anpassen, ein neues Foto einsetzen oder einen Leistungstext umschreiben: Das machst du direkt im CMS, ohne uns anfragen zu müssen. Wir entwickeln dabei kein eigenes CMS und ersetzen keine bestehende Software deines Betriebs.",
+    },
+    cta: "Bereit für die Umsetzung?",
   },
 ];
 

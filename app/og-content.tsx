@@ -51,7 +51,7 @@ export function OgContent(): JSX.Element {
           maxWidth: 820,
         }}
       >
-        Von der Analyse bis zum Launch — persönlich, direkt, ohne Agentur-Aufpreis.
+        Webdesign, Funktionen und Umsetzung im CMS. Websites ab CHF 800.
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { SITE } from "@/lib/constants";
+import { PRICE_LINE } from "@/lib/offer";
 import { BUSINESS_JSON_LD } from "@/lib/structured-data";
 
 // Grundschrift der Seite: eine einzige Familie, Hierarchie entsteht über Grösse und Gewicht.
@@ -15,8 +16,7 @@ const hostGrotesk = Host_Grotesk({
   weight: ["400", "500", "600"],
 });
 
-const DEFAULT_DESCRIPTION =
-  "Webdesign Zürich für Kleinunternehmen: Renyx gestaltet Webseiten und UI/UX-Design — von der Analyse bis zum Launch, persönlich und ohne Agentur-Aufpreis.";
+const DEFAULT_DESCRIPTION = `Webdesign, UI/UX und Umsetzung im CMS für Kleinunternehmen in Zürich. ${PRICE_LINE}, in der Regel in 2–3 Wochen online.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${SITE.domain}`),

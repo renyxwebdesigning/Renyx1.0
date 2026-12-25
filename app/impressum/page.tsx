@@ -12,10 +12,7 @@ export default function Impressum() {
   return (
     <div className="mx-auto max-w-2xl px-6 pb-24 pt-36 sm:pt-44">
       <ScrollReveal>
-        <p className="label">
-          Impressum
-        </p>
-        <h1 className="mt-3 display display-md">Angaben gemäss UWG</h1>
+        <h1 className="display display-md">Impressum</h1>
 
         <div className="mt-10 flex flex-col gap-8 text-sm text-text-muted">
           <section>
@@ -48,7 +45,7 @@ export default function Impressum() {
               <p className="mt-2 whitespace-pre-line">{LEGAL.address}</p>
             ) : (
               <p className="mt-2 rounded-lg border border-accent/30 bg-accent-soft px-4 py-3 text-xs text-text">
-                Wird in Kürze ergänzt. Bis dahin erreicht ihr uns zuverlässig per Telefon oder
+                Wird in Kürze ergänzt. Bis dahin erreichst du uns zuverlässig per Telefon oder
                 E-Mail oben.
               </p>
             )}
@@ -59,16 +56,16 @@ export default function Impressum() {
             <p className="mt-2">
               Die Inhalte dieser Website wurden mit grösster Sorgfalt erstellt. Für die
               Richtigkeit, Vollständigkeit und Aktualität der Inhalte übernehmen wir jedoch keine
-              Gewähr. Die auf dieser Seite gezeigten Portfolio-Projekte sind, sofern nicht anders
-              gekennzeichnet, Konzeptbeispiele und keine tatsächlich umgesetzten Kundenprojekte.
-              Firmennamen, Logos, Adressen und Kontaktangaben dieser Beispiele sind erfunden. Die Fotos darin stammen von Unsplash und Pexels.
+              Gewähr. Die im Portfolio gezeigten Konzepte sind eigene Entwürfe von Renyx und keine
+              umgesetzten Kundenprojekte. Firmennamen, Personen, Angebote und Kontaktangaben darin
+              sind erfunden. Die Fotos in den Konzepten stammen von Pexels.
             </p>
           </section>
 
           <section>
             <h2 className="text-base font-medium text-text">Haftung für Links</h2>
             <p className="mt-2">
-              Diese Website enthält Links zu externen Websites Dritter (u.a. WhatsApp, Trustpilot),
+              Diese Website enthält Links zu externen Websites Dritter (zum Beispiel WhatsApp),
               auf deren Inhalte wir keinen Einfluss haben. Für diese Inhalte kann daher keine
               Gewähr übernommen werden; es gilt jeweils die Datenschutzerklärung des externen
               Anbieters.

@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0b0a09;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const P=new URLSearchParams(location.search); const W=+P.get('w')||1440,H=+P.get('h')||900, phone=P.get('v')==='phone';
+RectAreaLightUniformsLib.init();
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setPixelRatio(1); r.setSize(W,H);
+r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=+P.get('exp')||1.0; r.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color('#0b0a09'); scene.fog=new THREE.Fog('#0b0a09',10.5,17.5);
+const pm=new THREE.PMREMGenerator(r); const env=pm.fromScene(new RoomEnvironment(),0.04).texture; scene.environment=env; scene.environmentIntensity=0.12;
+const cam=new THREE.PerspectiveCamera(phone?46:34,W/H,0.1,100);
+if(phone){cam.position.set(-3.6,-1.9,13);cam.lookAt(-3.6,-1.9,0);} else {cam.position.set(0,0.2,10);cam.lookAt(0,0.1,0);}
+const mat=new THREE.MeshPhysicalMaterial({color:'#3b332c',roughness:0.42,metalness:0.25,clearcoat:0.5,clearcoatRoughness:0.25});
+function strip(pts,{n=150,len=2.4,thick=0.11,depth=0.55,twist0=0.2,twist1=1.9,scale=1}){
+  const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'centripetal');
+  const g=new RoundedBoxGeometry(thick*scale,len*scale,depth*scale,3,0.045*scale);
+  const m=new THREE.InstancedMesh(g,mat,n); const o=new THREE.Object3D(); const up=new THREE.Vector3(0,1,0);
+  for(let i=0;i<n;i++){const t=i/(n-1); const p=c.getPointAt(t), tg=c.getTangentAt(t);
+    o.position.copy(p); const toCam=cam.position.clone().sub(p).normalize(); const z0=toCam.sub(tg.clone().multiplyScalar(tg.dot(toCam))).normalize();
+    const y0=new THREE.Vector3().crossVectors(z0,tg).normalize(); const M=new THREE.Matrix4().makeBasis(tg,y0,z0); o.quaternion.setFromRotationMatrix(M);
+    const tw=new THREE.Quaternion().setFromAxisAngle(tg,twist0+(twist1-twist0)*t); o.quaternion.premultiply(tw);
+    const s=0.85+0.3*Math.sin(t*Math.PI); o.scale.set(1,s,1); o.updateMatrix(); m.setMatrixAt(i,o.matrix);}
+  scene.add(m); return m;}
+// main fold: enters from left edge low, rises behind upper third, sinks into shadow behind the centre, returns on the right as a narrow rim
+strip([[-9.5,-3.8,2.4],[-6.2,-1.0,1.4],[-3.8,1.6,-0.4],[-1.2,2.6,-5],[1.8,2.4,-7.5],[4.6,1.4,-3.4],[7.6,-0.2,-0.6]],{n:170,len:2.2,thick:0.1,depth:0.45,twist0:-0.9,twist1:1.1});
+// quieter second fold behind the bottom edge
+if(!phone)strip([[-8,-5.2,-1],[-2,-4.1,-2.4],[3,-4.4,-1.6],[8.5,-3.4,0]],{n:90,len:1.4,thick:0.09,depth:0.35,twist0:0.6,twist1:-0.4,scale:0.9});
+// lights: warm accent from upper left behind, bone key from upper right, cool-less rim
+const a=new THREE.RectAreaLight('#f97316',+P.get('ia')||9,6,2.2); a.position.set(-5,5,1.5); a.lookAt(-2.5,1,-1); scene.add(a);
+const b=new THREE.RectAreaLight('#f1eee8',+P.get('ib')||4.5,2.5,6); b.position.set(7.5,3,2); b.lookAt(4,0.8,-1.5); scene.add(b);
+const c2=new THREE.RectAreaLight('#f97316',2.2,8,1); c2.position.set(0,-7,2); c2.lookAt(0,-4,-1); scene.add(c2);
+scene.add(new THREE.AmbientLight('#f1eee8',0.02));
+const f=new THREE.RectAreaLight('#f1eee8',+P.get('if')||2.2,3,3); f.position.set(-4,0.5,6); f.lookAt(-4,0.5,0); scene.add(f);
+r.render(scene,cam); document.title='done';
+</script></body></html>
