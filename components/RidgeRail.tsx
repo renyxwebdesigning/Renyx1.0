@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 /**
  * Rillen-Leiste am rechten Rand: eine Spalte kleiner Rillen wie in der Falte des Startbilds.
  * Beim Scrollen kippen sie als Welle mit (je schneller, desto stärker) und beruhigen sich danach.
- * Die orange Rille zeigt, wie weit man auf der Seite ist.
+ * Die orange Rille zeigt, wie weit man auf der Seite ist. Sie erscheint erst nach dem Startbild, damit sie die Falte nicht kreuzt.
  *
  * - nur ab 1024 px Breite; bei «reduzierter Bewegung» bleibt nur die Fortschrittsanzeige, ohne Welle
  * - ein Canvas, gezeichnet nur solange sich etwas bewegt; der Scroll-Listener plant nur einen Frame
@@ -38,7 +38,12 @@ export default function RidgeRail() {
       draw();
     };
 
+    // erst einblenden, wenn das Startbild bzw. der Seitenkopf zur Hälfte weggescrollt ist: dort liegt die Falte
+    const updateShown = () => {
+      canvas.classList.toggle("is-on", window.scrollY > window.innerHeight * 0.55);
+    };
     const readProgress = () => {
+      updateShown();
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     };
@@ -110,6 +115,7 @@ export default function RidgeRail() {
       else { frame = 0; lastT = 0; }
     };
     const wake = () => {
+      updateShown();
       if (!frame && mq.matches) frame = requestAnimationFrame(loop);
     };
 
