@@ -20,19 +20,10 @@ const NEXT = [
 
 export default function Kontakt() {
   return (
-    <div className="relative overflow-hidden">
-      <div aria-hidden className="hero-drift pointer-events-none absolute inset-x-0 top-0 h-[38rem] w-full md:w-[70%]">
-        <picture>
-          <source type="image/avif" srcSet="/hero/falte-960.avif 960w, /hero/falte-1600.avif 1600w" sizes="70vw" />
-          <source type="image/webp" srcSet="/hero/falte-960.webp 960w, /hero/falte-1600.webp 1600w" sizes="70vw" />
-          <img src="/hero/falte-1600.jpg" alt="" width={1600} height={1000} loading="eager" className="about-art h-full w-full object-cover object-[0%_25%] opacity-80" />
-        </picture>
-      </div>
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg/95 via-bg/60 to-transparent" />
-
-      <div className="wrap relative grid gap-14 pb-24 pt-32 sm:pb-32 sm:pt-44 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+    <div>
+      <div className="wrap relative grid gap-14 pb-24 pt-28 sm:pb-32 sm:pt-32 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <div>
-          <div className="lg:sticky lg:top-28">
+          <div>
             <ScrollReveal>
               <h1 className="display hero-title max-w-[11ch] text-balance">Erzähl uns von deinem Projekt.</h1>
               <div className="mt-8 flex items-center gap-4">
@@ -44,6 +35,11 @@ export default function Kontakt() {
                 <p className="text-lg leading-snug text-text/85">Du schreibst direkt mit {TEAM[1].name} und {TEAM[0].name}.</p>
               </div>
             </ScrollReveal>
+
+            <div className="relative mt-10 hidden aspect-[16/9] overflow-hidden rounded-2xl bg-bg-elevated lg:block">
+              <Image src="/bilder/licht-schatten.jpg" alt="" fill priority sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-[50%_62%]" />
+              <div aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/[0.06]" />
+            </div>
 
             <ol className="contact-next mt-12">
               {NEXT.map((n, i) => (

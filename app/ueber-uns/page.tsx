@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { CONCEPTS } from "@/lib/concepts";
 import CtaBand from "@/components/CtaBand";
+import PhotoBand from "@/components/PhotoBand";
+import PageHeader from "@/components/PageHeader";
 import ScrollReveal from "@/components/ScrollReveal";
 import { TEAM } from "@/lib/constants";
 
@@ -30,24 +32,7 @@ export default function UeberUns() {
   const who = [elia, noah, null];
   return (
     <>
-      <header className="relative overflow-hidden">
-        <div aria-hidden className="hero-drift pointer-events-none absolute inset-y-0 right-0 w-full md:w-[70%]">
-          <picture>
-            <source type="image/avif" srcSet="/hero/falte-960.avif 960w, /hero/falte-1600.avif 1600w, /hero/falte-2400.avif 2400w" sizes="70vw" />
-            <source type="image/webp" srcSet="/hero/falte-960.webp 960w, /hero/falte-1600.webp 1600w, /hero/falte-2400.webp 2400w" sizes="70vw" />
-            <img src="/hero/falte-1600.jpg" alt="" width={1600} height={1000} loading="eager" className="about-art h-full w-full -scale-x-100 object-cover object-[0%_35%] opacity-90" />
-          </picture>
-        </div>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg/95 via-bg/60 to-transparent" />
-        <div className="wrap relative pb-16 pt-32 sm:pb-24 sm:pt-44">
-          <ScrollReveal>
-            <h1 className="display hero-title max-w-[15ch] text-balance">Zwei Gründer, ein Weg zu deiner Website.</h1>
-            <p className="mt-7 max-w-[46ch] text-lg leading-relaxed text-text/85 sm:text-xl">
-              Elia ist dein erster Kontakt und hält die Organisation zusammen. Noah gestaltet und setzt um. Du hast immer jemanden, der dein Projekt kennt.
-            </p>
-          </ScrollReveal>
-        </div>
-      </header>
+      <PageHeader title="Zwei Gründer, ein Weg zu deiner Website." titleWidth="max-w-[15ch]" lead="Elia ist dein erster Kontakt und hält die Organisation zusammen. Noah gestaltet und setzt um. Du hast immer jemanden, der dein Projekt kennt." photo={{ src: "/bilder/arbeitsplatz-lampe.jpg", position: "40% 55%" }} />
 
       <section className="wrap" aria-label="Team">
         <div className="grid gap-16 md:grid-cols-2 md:gap-8 lg:gap-14">
@@ -71,7 +56,10 @@ export default function UeberUns() {
         </div>
       </section>
 
-      <section className="section overflow-hidden" aria-labelledby="entwuerfe">
+      <div className="h-[clamp(5rem,10vw,9rem)]" />
+      <PhotoBand src="/bilder/skizze-haende.jpg" alt="Hände mit Stift über einem ausgedruckten Entwurf neben einem Laptop" position="50% 40%" />
+
+      <section className="overflow-hidden pb-[clamp(5rem,10vw,9rem)]" aria-labelledby="entwuerfe">
         <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <ScrollReveal>
             <h2 id="entwuerfe" className="display display-lg max-w-[16ch]">Gemeinsam entworfen.</h2>

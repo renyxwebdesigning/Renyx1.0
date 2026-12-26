@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
 import PriceCount from "@/components/PriceCount";
 import ProcessSteps from "@/components/ProcessSteps";
+import PageHeader from "@/components/PageHeader";
 import ScrollReveal from "@/components/ScrollReveal";
 import Image from "next/image";
 import Link from "next/link";
@@ -34,24 +35,7 @@ const SHOTS: Record<string, { src: string; alt: string }> = {
 export default function Leistungen() {
   return (
     <>
-      <header className="relative overflow-hidden">
-        <div aria-hidden className="hero-drift pointer-events-none absolute inset-y-0 right-0 w-full md:w-[70%]">
-          <picture>
-            <source type="image/avif" srcSet="/hero/falte-960.avif 960w, /hero/falte-1600.avif 1600w, /hero/falte-2400.avif 2400w" sizes="70vw" />
-            <source type="image/webp" srcSet="/hero/falte-960.webp 960w, /hero/falte-1600.webp 1600w, /hero/falte-2400.webp 2400w" sizes="70vw" />
-            <img src="/hero/falte-1600.jpg" alt="" width={1600} height={1000} loading="eager" className="about-art h-full w-full object-cover object-[100%_30%] opacity-90" />
-          </picture>
-        </div>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg/95 via-bg/60 to-transparent" />
-        <div className="wrap relative pb-14 pt-32 sm:pb-20 sm:pt-44">
-          <ScrollReveal>
-            <h1 className="display hero-title max-w-[13ch] text-balance">Drei Bereiche, eine Website.</h1>
-            <p className="mt-7 max-w-[46ch] text-lg leading-relaxed text-text/85 sm:text-xl">
-              Wir gestalten deine Website, binden die nötigen Funktionen ein und setzen alles in einem bewährten CMS um, das du selbst pflegen kannst.
-            </p>
-          </ScrollReveal>
-        </div>
-      </header>
+      <PageHeader title="Drei Bereiche, eine Website." titleWidth="max-w-[13ch]" lead="Wir gestalten deine Website, binden die nötigen Funktionen ein und setzen alles in einem bewährten CMS um, das du selbst pflegen kannst." photo={{ src: "/bilder/buero-lampe.jpg", position: "50% 60%" }} />
 
       <section className="wrap pb-[clamp(5rem,10vw,9rem)]" aria-label="Die drei Leistungen">
         <ol className="service-stack">
@@ -82,14 +66,22 @@ export default function Leistungen() {
       </section>
 
       <section className="wrap pb-[clamp(5rem,10vw,9rem)]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-16">
         <ScrollReveal>
-          <p className="display max-w-[24ch] text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.12]">
+          <p className="display max-w-[22ch] text-[clamp(1.75rem,3.2vw,3rem)] leading-[1.12]">
             Das <span className="text-accent">Design</span> bestimmt Reihenfolge und Bedienung. Eine <span className="text-accent">Integration</span> schickt die Anfrage dorthin, wo sie hingehört. Im <span className="text-accent">CMS</span> änderst du Angaben später selbst.
           </p>
           <p className="mt-6 max-w-2xl text-lg leading-snug text-text-muted">
             Der Auftrag wird grösser, wenn mehrere Standorte, ein bestehender Buchungsdienst oder zusätzliche Abstimmungsrunden dazukommen.
           </p>
         </ScrollReveal>
+          <ScrollReveal delay={0.1}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-bg-elevated">
+              <Image src="/bilder/wireframe-skizze.jpg" alt="Skizze eines Seitenaufbaus auf Papier mit Stift" fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
+              <div aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/[0.06]" />
+            </div>
+          </ScrollReveal>
+        </div>
       </section>
       <section id="preis" className="wrap scroll-mt-24 pb-[clamp(5rem,10vw,9rem)]">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">

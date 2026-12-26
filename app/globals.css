@@ -851,3 +851,28 @@ select.input option {
 .contact-panel {
   border-radius: 1.5rem;
 }
+
+/* Fotos: Seitenkopf zieht sich beim Wegscrollen leicht zurück, Bildbänder verschieben sich ruhig */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .page-photo-img {
+      animation: photo-settle linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    .photo-band-img {
+      inset: -8% 0 !important;
+      height: 116% !important;
+      animation: photo-pan linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes photo-settle {
+  from { transform: scale(1.06); }
+  to { transform: scale(1.14) translateY(3%); }
+}
+@keyframes photo-pan {
+  from { transform: translateY(-6%); }
+  to { transform: translateY(6%); }
+}

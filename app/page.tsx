@@ -3,6 +3,7 @@ import Link from "next/link";
 import ConceptTile from "@/components/ConceptTile";
 import CtaBand from "@/components/CtaBand";
 import Hero from "@/components/Hero";
+import PhotoBand from "@/components/PhotoBand";
 import ProcessSteps from "@/components/ProcessSteps";
 import ScrollReveal from "@/components/ScrollReveal";
 import ServiceRows from "@/components/ServiceRows";
@@ -63,6 +64,8 @@ export default function Home() {
           <ServiceRows />
         </div>
       </section>
+
+      <PhotoBand src="/bilder/schreibtisch-abend.jpg" alt="Arbeitsplatz am Abend mit Schreibtischlampe, Bildschirm und Pflanze" position="50% 55%" />
 
       <section className="wrap pb-[clamp(5rem,10vw,9rem)]">
         <ScrollReveal>
