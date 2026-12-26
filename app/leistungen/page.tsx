@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
+import PriceCount from "@/components/PriceCount";
 import ProcessSteps from "@/components/ProcessSteps";
 import ScrollReveal from "@/components/ScrollReveal";
 import Image from "next/image";
@@ -14,6 +15,7 @@ import {
   MORE_SERVICES,
   NOT_INCLUDED,
   PRICE_TEXT,
+  START_PRICE,
   START_PRICE_LABEL,
 } from "@/lib/offer";
 
@@ -93,7 +95,10 @@ export default function Leistungen() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
           <ScrollReveal>
             <h2 className="display text-[clamp(2.8rem,6vw,6.25rem)] leading-[0.95]">
-              Websites ab <span className="whitespace-nowrap">{START_PRICE_LABEL}</span>
+              Websites ab{" "}
+              <span className="whitespace-nowrap">
+                CHF&nbsp;<PriceCount to={START_PRICE} />
+              </span>
             </h2>
             <p className="label mt-5">einmalig, ohne Monatsgebühr von uns</p>
           </ScrollReveal>

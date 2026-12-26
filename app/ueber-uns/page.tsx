@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { CONCEPTS } from "@/lib/concepts";
 import CtaBand from "@/components/CtaBand";
 import ScrollReveal from "@/components/ScrollReveal";
 import { TEAM } from "@/lib/constants";
@@ -69,7 +71,35 @@ export default function UeberUns() {
         </div>
       </section>
 
-      <section className="wrap section">
+      <section className="section overflow-hidden" aria-labelledby="entwuerfe">
+        <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+          <ScrollReveal>
+            <h2 id="entwuerfe" className="display display-lg max-w-[16ch]">Gemeinsam entworfen.</h2>
+            <p className="lead mt-6 max-w-xl">Elia sammelt, was eine Branche braucht, Noah gestaltet daraus eine Website. So sind unsere Konzepte entstanden.</p>
+          </ScrollReveal>
+          <Link href="/portfolio" className="arrow-link">
+            Alle Konzepte <span aria-hidden>→</span>
+          </Link>
+        </div>
+        <div className="about-strip mt-14">
+          <ul className="about-strip-track">
+            {CONCEPTS.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/portfolio/${c.slug}`} className="group block">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-bg-elevated">
+                    <Image src={c.views[0].src} alt={c.views[0].alt} fill sizes="(min-width: 1024px) 34vw, 80vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                  </div>
+                  <p className="mt-4 text-lg font-medium">
+                    {c.title} <span className="text-text-muted">· {c.category}</span>
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="wrap section pt-0">
         <ScrollReveal>
           <h2 className="display display-lg max-w-[14ch]">So arbeiten wir zusammen.</h2>
           <p className="lead mt-6 max-w-xl">Ein Beispiel: ein Betrieb möchte eine Website mit Terminbuchung.</p>

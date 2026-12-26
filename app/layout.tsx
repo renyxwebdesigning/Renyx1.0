@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import RidgeRail from "@/components/RidgeRail";
 import { SITE } from "@/lib/constants";
 import { PRICE_LINE } from "@/lib/offer";
 import { BUSINESS_JSON_LD } from "@/lib/structured-data";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <RidgeRail />
         <Analytics />
       </body>
     </html>
