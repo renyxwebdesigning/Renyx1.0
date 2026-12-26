@@ -24,12 +24,13 @@ export default function Hero() {
             height={1000}
             fetchPriority="high"
             decoding="async"
-            className="hero-art h-full w-full object-cover object-[30%_0%]"
+            className="hero-art h-full w-full object-cover object-[50%_0%]"
           />
         </picture>
         <HeroFalte />
         <span className="hero-sweep" />
       </HeroParallax>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-bg/90 via-bg/50 to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-bg to-transparent" />
 
       <div className="wrap relative pb-28 pt-28 sm:pb-[8.5rem]">

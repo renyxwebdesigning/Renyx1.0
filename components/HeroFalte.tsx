@@ -50,12 +50,12 @@ export default function HeroFalte() {
 
       const scene = new THREE.Scene();
       scene.background = new THREE.Color("#0b0a09");
-      scene.fog = new THREE.Fog("#0b0a09", 10.5, 17.5);
+      scene.fog = new THREE.Fog("#0b0a09", 11.5, 19);
       const pm = new THREE.PMREMGenerator(renderer);
       scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environmentIntensity = 0.12;
 
-      // Gleiche Kamera wie das Bild (Seitenverhältnis 16:10); der Ausschnitt folgt object-cover mit Position 30 % / 0 %
+      // Gleiche Kamera wie das Bild (Seitenverhältnis 16:10); der Ausschnitt folgt object-cover mit Position 50 % / 0 %
       const cam = new THREE.PerspectiveCamera(34, 1.6, 0.1, 100);
       cam.position.set(0, 0.2, 10);
       cam.lookAt(0, 0.1, 0);
@@ -107,8 +107,8 @@ export default function HeroFalte() {
         scene.add(mesh);
         strips.push(s);
       }
-      strip([[-9.5, -3.8, 2.4], [-6.2, -1.0, 1.4], [-3.8, 1.6, -0.4], [-1.2, 2.6, -5], [1.8, 2.4, -7.5], [4.6, 1.4, -3.4], [7.6, -0.2, -0.6]], { n: 170, len: 2.2, thick: 0.1, depth: 0.45, twist0: -0.9, twist1: 1.1 });
-      strip([[-8, -5.2, -1], [-2, -4.1, -2.4], [3, -4.4, -1.6], [8.5, -3.4, 0]], { n: 90, len: 1.4, thick: 0.09, depth: 0.35, twist0: 0.6, twist1: -0.4, scale: 0.9 });
+      // ein durchgehender Bogen quer über das Bild (gleiche Werte wie scripts/hero/falte.html, arc=d)
+      strip([[-7.6, -4.7, 1], [-5.3, -1.2, 0.3], [-2.7, 1.1, -0.4], [0, 1.75, -0.6], [2.7, 1.1, -0.4], [5.3, -1.2, 0.3], [7.6, -4.7, 1]], { n: 230, len: 2.0, thick: 0.1, depth: 0.45, twist0: -1.5, twist1: 1.5 });
 
       const a = new THREE.RectAreaLight("#f97316", 9, 6, 2.2); a.position.set(-5, 5, 1.5); a.lookAt(-2.5, 1, -1); scene.add(a);
       const b = new THREE.RectAreaLight("#f1eee8", 9, 2.5, 6); b.position.set(7.5, 3, 2); b.lookAt(4, 0.8, -1.5); scene.add(b);
@@ -140,7 +140,7 @@ export default function HeroFalte() {
         }
       };
 
-      // Grösse und Ausschnitt wie object-cover (30 % / 0 %) beim Bild darunter
+      // Grösse und Ausschnitt wie object-cover (50 % / 0 %) beim Bild darunter
       let cw = 0, ch = 0;
       const resize = () => {
         const r = el.getBoundingClientRect();
@@ -148,7 +148,7 @@ export default function HeroFalte() {
         ch = Math.max(1, Math.round(r.height));
         let vw = cw, vh = cw / 1.6;
         if (vh < ch) { vh = ch; vw = ch * 1.6; }
-        cam.setViewOffset(vw, vh, (vw - cw) * 0.3, 0, cw, ch);
+        cam.setViewOffset(vw, vh, (vw - cw) * 0.5, 0, cw, ch);
         renderer.setSize(cw, ch, false);
         projectAll();
         wake();

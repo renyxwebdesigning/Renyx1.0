@@ -40,6 +40,7 @@ export default function Leistungen() {
             <img src="/hero/falte-1600.jpg" alt="" width={1600} height={1000} loading="eager" className="about-art h-full w-full object-cover object-[100%_30%] opacity-90" />
           </picture>
         </div>
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg/95 via-bg/60 to-transparent" />
         <div className="wrap relative pb-14 pt-32 sm:pb-20 sm:pt-44">
           <ScrollReveal>
             <h1 className="display hero-title max-w-[13ch] text-balance">Drei Bereiche, eine Website.</h1>

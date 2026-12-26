@@ -36,6 +36,7 @@ export default function UeberUns() {
             <img src="/hero/falte-1600.jpg" alt="" width={1600} height={1000} loading="eager" className="about-art h-full w-full -scale-x-100 object-cover object-[0%_35%] opacity-90" />
           </picture>
         </div>
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-bg/95 via-bg/60 to-transparent" />
         <div className="wrap relative pb-16 pt-32 sm:pb-24 sm:pt-44">
           <ScrollReveal>
             <h1 className="display hero-title max-w-[15ch] text-balance">Zwei Gründer, ein Weg zu deiner Website.</h1>

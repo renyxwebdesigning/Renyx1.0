@@ -7,8 +7,8 @@ Neu rendern:
 ```bash
 cd scripts/hero
 npm init -y && npm i three@0.170.0     # einmalig, nicht ins Repo
-node render.cjs "v=d&exp=1.3&ib=9" 3840 2400 big-d.png       # Desktop
-node render.cjs "v=phone&exp=1.3&ib=9" 1170 2532 big-p.png   # Handy
+node render.cjs "arc=d&exp=1.3&ib=9&t0=-1.5&t1=1.5" 3840 2400 big-d.png   # Desktop
+node render.cjs "arc=d&exp=1.3&ib=9&t0=-1.5&t1=1.5&v=phone&cy=-1.6&cz=13" 1170 2532 big-p.png   # Handy
 ```
 
 `render.cjs` erwartet Playwright und `/usr/bin/chromium` (Pfad oben in der Datei anpassen).
