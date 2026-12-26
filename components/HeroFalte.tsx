@@ -107,8 +107,8 @@ export default function HeroFalte() {
         scene.add(mesh);
         strips.push(s);
       }
-      // ein Bogen von unten links über die Seite und unten rechts wieder hinaus, unter der Rillen-Leiste (scripts/hero/falte.html, arc=r)
-      strip([[-7.6, -4.7, 1], [-5.4, -1.6, 0.3], [-3.0, 0.7, -0.3], [-0.6, 1.5, -0.6], [1.6, 1.0, -0.5], [3.2, -0.8, -0.1], [4.3, -3.2, 0.3], [5.0, -6, 0.8]], { n: 230, len: 2.0, thick: 0.1, depth: 0.45, twist0: -1.5, twist1: 1.5 });
+      // ein Bogen von unten links über die Seite und rechts aus dem Rand (scripts/hero/falte.html, arc=m)
+      strip([[-7.6, -4.7, 1], [-5.3, -1.3, 0.3], [-2.8, 0.9, -0.3], [-0.2, 1.7, -0.6], [2.4, 1.3, -0.5], [4.6, -0.6, 0], [6.4, -2.7, 0.6]], { n: 230, len: 2.0, thick: 0.1, depth: 0.45, twist0: -1.5, twist1: 1.5 });
 
       const a = new THREE.RectAreaLight("#f97316", 9, 6, 2.2); a.position.set(-5, 5, 1.5); a.lookAt(-2.5, 1, -1); scene.add(a);
       const b = new THREE.RectAreaLight("#f1eee8", 9, 2.5, 6); b.position.set(7.5, 3, 2); b.lookAt(4, 0.8, -1.5); scene.add(b);
