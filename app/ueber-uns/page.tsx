@@ -57,7 +57,7 @@ export default function UeberUns() {
       </section>
 
       <div className="h-[clamp(5rem,10vw,9rem)]" />
-      <PhotoBand src="/bilder/skizze-haende.jpg" alt="Hände mit Stift über einem ausgedruckten Entwurf neben einem Laptop" position="50% 40%" />
+      <PhotoBand src="/bilder/wireframe-skizze.jpg" alt="Skizze eines Seitenaufbaus auf Papier mit zwei Stiften" position="50% 62%" />
 
       <section className="overflow-hidden pb-[clamp(5rem,10vw,9rem)]" aria-labelledby="entwuerfe">
         <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
