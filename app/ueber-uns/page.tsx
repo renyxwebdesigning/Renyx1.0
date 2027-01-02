@@ -46,8 +46,8 @@ export default function UeberUns() {
           {TEAM.map((m, i) => (
             <ScrollReveal key={m.id} delay={i * 0.08} className={i === 1 ? "md:mt-24" : ""}>
               <article aria-labelledby={`p-${m.id}`}>
-                <div className="portrait relative aspect-[4/5] max-w-sm overflow-hidden rounded-2xl bg-gradient-to-b from-[#2a231d] to-bg-elevated">
-                  <Image src={m.photo} alt={`Porträt von ${m.fullName}`} fill sizes="384px" className="portrait-img object-cover object-top" />
+                <div className="portrait relative aspect-[4/5] max-w-lg overflow-hidden rounded-2xl bg-gradient-to-b from-[#2a231d] to-bg-elevated">
+                  <Image src={m.photo} alt={`Porträt von ${m.fullName}`} fill sizes="512px" className="portrait-img object-cover object-top" />
                 </div>
                 <h2 id={`p-${m.id}`} className="display mt-7 text-[clamp(2.2rem,3.6vw,3.4rem)]">
                   {m.fullName}
