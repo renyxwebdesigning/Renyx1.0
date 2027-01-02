@@ -30,7 +30,7 @@ const STORY = [
 
 const VALUES = [
   { t: "Ehrlich", d: "Wir versprechen nichts, was wir nicht halten können." },
-  { t: "Persönlich", d: "Du schreibst direkt mit denen, die deine Website bauen." },
+  { t: "Persönlich", d: "Du sprichst direkt mit denen, die deine Website bauen." },
   { t: "Lokal", d: "Wir kennen die Region und wie kleine Unternehmen hier arbeiten." },
 ];
 
