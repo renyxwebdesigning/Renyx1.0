@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
       { source: "/leistungen/zusatzfunktionen", destination: "/leistungen/funktionen-integrationen", permanent: true },
       { source: "/leistungen/wartung-hosting", destination: "/leistungen#preis", permanent: true },
       ...oldConcepts.map((slug) => ({ source: `/portfolio/${slug}`, destination: "/portfolio", permanent: false })),
+      // Die alten Demoseiten liegen jetzt im Archiv (Webseite/renyx-archiv), nicht mehr online.
+      { source: "/beispiele/:path*", destination: "/portfolio", permanent: false },
     ];
   },
   experimental: {

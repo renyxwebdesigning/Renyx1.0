@@ -2,25 +2,34 @@
 
 Next.js-Website für Renyx (Webdesign & UI/UX, Funktionen und Umsetzung im CMS für Kleinunternehmen in Zürich).
 
-## Entwicklung
+## Arbeiten an der Seite
 
 ```bash
-npm install
-npm run dev
+npm install        # einmal
+npm run dev        # Vorschau auf http://localhost:3000
+npm run check      # vor jedem Push: Prüfung, TypeScript, ESLint, Tests
+git push           # Vercel baut und stellt renyx.ch automatisch online
 ```
 
-Seite läuft dann auf [http://localhost:3000](http://localhost:3000).
+`npm run check` ist das Gegenstück zu `check()` im build.py der axeba-Seiten: es meldet ungenutzte
+Komponenten, ungenutzte Dateien in `public/` und Bilder, die im Code stehen, aber fehlen.
 
 ## Struktur
 
-- `app/` — Seiten (Home, Leistungen, Portfolio, Über uns, Kontakt)
-- `components/` — UI-Bausteine (Navbar, Footer, Hero, Konzept-Kacheln, Leistungen, Ablauf, Kontaktformular ...)
-- `lib/offer.ts` — Angebot an einer Stelle: Startpreis, Zeitrahmen, Ablauf, Abgrenzung
-- `lib/services.ts` — die drei Leistungen
-- `lib/concepts.ts` — Studio-Konzepte (eigene Vorlagen, keine Kundenprojekte), Bilder in `public/konzepte/`. Neues Konzept: `docs/KONZEPT-HINZUFUEGEN.md`
-- `lib/budget.ts` — Budgetfrage im Formular (Tests: `npm test`)
-- `lib/constants.ts` — Kontaktdaten, Team, Navigation
-- `scripts/hero/` — Quelle des Startbilds
+- `app/` — Seiten: Start, Leistungen (+ Unterseiten), Portfolio (+ Konzepte), Über uns, Kontakt, Impressum, Datenschutz; `app/api/kontakt` verschickt das Formular
+- `components/` — Bausteine der Seiten (Navbar, Footer, Hero, Leistungen, Ablauf, Kontaktformular ...)
+- `lib/` — alle Inhalte und Daten an einer Stelle:
+  - `constants.ts` — Kontaktdaten, Team (Texte zu Noah und Elia), Navigation, Impressum
+  - `offer.ts` — Startpreis, Zeitrahmen, Ablauf, Abgrenzung
+  - `services.ts` — die drei Leistungen
+  - `concepts.ts` — Konzepte im Portfolio, Bilder in `public/konzepte/<slug>/`
+  - `budget.ts` — Budgetfrage im Formular (Tests in `tests/`)
+- `public/` — Bilder: `bilder/` Fotos, `hero/` Startbild, `team/` Porträts, `konzepte/` Portfolio
+- `docs/` — `KONZEPT-HINZUFUEGEN.md`, `BILDQUELLEN.md` (Lizenzen der Fotos)
+- `scripts/check.mjs` — die Prüfung; `scripts/hero/` — Quelle des Startbilds
+
+Nicht mehr gebraucht und deshalb nach `../renyx-archiv/` verschoben: die alten Demoseiten
+(früher `public/beispiele/`, Adressen leiten jetzt aufs Portfolio um) und Elias Entwürfe («Webseiten Code»).
 
 ## Inhalte anpassen
 

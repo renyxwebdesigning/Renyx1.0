@@ -8,7 +8,6 @@ Alle Fotos von Pexels (freie Nutzung, keine Namensnennung nötig), entsättigt u
 | buero-lampe.jpg | 11784437 |
 | fenster-arbeitsplatz.jpg | 31970783 |
 | schreibtisch-abend.jpg | 10922371 |
-| skizze-haende.jpg | 5686031 |
 | wireframe-skizze.jpg | 1029577 |
 | licht-schatten.jpg | 18632093 |
 

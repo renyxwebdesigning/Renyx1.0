@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Werkzeug zum Rendern des Startbilds, läuft nicht auf der Seite
+    "scripts/hero/**",
   ]),
 ]);
 
