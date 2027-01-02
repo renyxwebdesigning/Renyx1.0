@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { CONCEPTS } from "@/lib/concepts";
 import CtaBand from "@/components/CtaBand";
-import PhotoBand from "@/components/PhotoBand";
 import PageHeader from "@/components/PageHeader";
 import ScrollReveal from "@/components/ScrollReveal";
 import { TEAM } from "@/lib/constants";
@@ -19,6 +18,14 @@ const FLOW = [
   { t: "Elia klärt die Anfrage", d: "Elia nimmt die Anfrage auf, plant das Gespräch und organisiert die nächsten Schritte." },
   { t: "Noah gestaltet und setzt um", d: "Noah prüft den Buchungsdienst, gestaltet den Weg vom Besuch zum Termin und setzt die vereinbarte Lösung im CMS um." },
   { t: "Du prüfst und übernimmst", d: "Du siehst dir das Ergebnis an, bevor es online geht, und bekommst die Zugänge und eine Einführung." },
+];
+
+const STORY = [
+  "Wir möchten Unternehmen dabei helfen, online besser aufzutreten und ihre Ideen erfolgreich umzusetzen. Dabei ist uns wichtig, echten Mehrwert zu schaffen, ohne dass dafür gleich ein riesiges Budget nötig ist.",
+  "Alles rund um Webdesign, UI/UX-Design und die technischen sowie psychologischen Hintergründe einer guten Webseite haben wir uns grösstenteils selbst beigebracht. Wir wollten verstehen, was eine Webseite nicht nur gut aussehen lässt, sondern auch dafür sorgt, dass sich Besucher wohlfühlen und gerne mit ihr interagieren.",
+  "Schon vor einigen Jahren haben wir angefangen, eigene Webseiten und Onlineshops zu entwickeln und zu gestalten. Dabei konnten wir einiges ausprobieren, dazulernen und auch erste Erfolge feiern. Unter anderem haben wir Onlineshops aufgebaut, die tatsächlich Verkäufe generiert haben.",
+  "Mittlerweile beschäftigen wir uns seit fast 2½ Jahren intensiv mit dem Thema. Und langweilig wird es definitiv nicht. Wir lernen ständig Neues dazu, probieren Dinge aus und versuchen, uns immer weiterzuentwickeln.",
+  "Was uns antreibt? Ganz einfach: Wir finden es unglaublich spannend, was mit den richtigen Ideen und digitalen Möglichkeiten alles entstehen kann. Und genau diese Begeisterung möchten wir nutzen, um auch anderen Unternehmen weiterzuhelfen.",
 ];
 
 const VALUES = [
@@ -57,7 +64,25 @@ export default function UeberUns() {
       </section>
 
       <div className="h-[clamp(5rem,10vw,9rem)]" />
-      <PhotoBand src="/bilder/wireframe-skizze.jpg" alt="Skizze eines Seitenaufbaus auf Papier mit zwei Stiften" position="50% 62%" />
+      <section className="wrap pb-[clamp(5rem,10vw,9rem)]" aria-labelledby="geschichte">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <div className="photo-band relative aspect-[4/3] overflow-hidden rounded-2xl bg-bg-elevated lg:aspect-[4/5]">
+              <Image src="/bilder/wireframe-skizze.jpg" alt="Skizze eines Seitenaufbaus auf Papier mit zwei Stiften" fill sizes="(min-width: 1024px) 45vw, 100vw" className="photo-band-img object-cover" style={{ objectPosition: "50% 62%" }} />
+              <div aria-hidden className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/[0.06]" />
+            </div>
+          </div>
+          <ScrollReveal>
+            <h2 id="geschichte" className="display display-lg max-w-[14ch]">Über uns</h2>
+            <p className="lead mt-6 max-w-[44ch]">Wir sind zwei Brüder, die sich für Wirtschaft, Unternehmertum und alles begeistern, was digital möglich ist.</p>
+            <div className="mt-8 max-w-[60ch] space-y-5 text-lg leading-relaxed text-text/80">
+              {STORY.map((t) => (
+                <p key={t.slice(0, 24)}>{t}</p>
+              ))}
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
 
       <section className="overflow-hidden pb-[clamp(5rem,10vw,9rem)]" aria-labelledby="entwuerfe">
         <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-4">

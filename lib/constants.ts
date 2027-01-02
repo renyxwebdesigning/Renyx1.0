@@ -30,7 +30,7 @@ export const TEAM = [
     fullName: "Noah Kramer",
     role: "Projektleiter & Co-Founder",
     focus: "Entwicklung und Webdesign",
-    line: "Ich plane dein Projekt, gestalte die Website und setze das Design im CMS um.",
+    line: "Ich bin 19, plane dein Projekt, gestalte die Website und setze das Design im CMS um.",
     photo: "/team/noah.png",
   },
   {
@@ -39,7 +39,7 @@ export const TEAM = [
     fullName: "Elia Kramer",
     role: "Co-Founder",
     focus: "Akquise und Administration",
-    line: "Ich kümmere mich um den ersten Kontakt und organisiere die administrativen Schritte rund um dein Projekt.",
+    line: "Ich bin 17, kümmere mich um den ersten Kontakt und organisiere die administrativen Schritte rund um dein Projekt.",
     photo: "/team/elia.png",
   },
 ];
